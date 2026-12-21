@@ -88,9 +88,8 @@ const gigSchema = new mongoose.Schema(
     }
 );
 
-gigSchema.pre("save", function (next) {
+gigSchema.pre("save", function () {
     this.updatedAt = new Date();
-    next();
 });
 
 module.exports = mongoose.model("Gig", gigSchema);

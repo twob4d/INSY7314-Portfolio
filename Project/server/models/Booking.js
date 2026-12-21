@@ -68,9 +68,8 @@ const bookingSchema = new mongoose.Schema(
     }
 );
 
-bookingSchema.pre("save", function (next) {
+bookingSchema.pre("save", function () {
     this.updatedAt = new Date();
-    next();
 });
 
 // One live reservation per gig, including simultaneous booking requests.

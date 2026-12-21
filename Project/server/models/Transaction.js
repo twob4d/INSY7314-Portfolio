@@ -77,9 +77,8 @@ const transactionSchema = new mongoose.Schema(
     }
 );
 
-transactionSchema.pre("save", function (next) {
+transactionSchema.pre("save", function () {
     this.updatedAt = new Date();
-    next();
 });
 
 module.exports = mongoose.model("Transaction", transactionSchema);
